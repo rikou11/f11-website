@@ -15,67 +15,108 @@ import {
   Sparkles,
   Loader2,
   Send,
+  MapPin,
+  Truck,
+  Sliders,
+  HelpCircle,
 } from "lucide-react";
 
 type ServiceType = "stick_drift" | "repair" | "modding" | "game_install";
 
 const SERVICES: {
   id: ServiceType;
+  badge: string;
   title: string;
   tagline: string;
   desc: string;
   priceHint: string;
   icon: typeof Wrench;
   accent: string;
+  featured?: boolean;
 }[] = [
   {
     id: "stick_drift",
-    title: "Stick Drift & Hall Effect",
-    tagline: "Zero-Drift Magnetic Upgrades",
-    desc: "Permanent Hall Effect & TMR analog stick replacements for PS5 DualSense, PS4, Xbox, and Joy-Con controllers.",
-    priceHint: "Fast turnaround",
+    badge: "Most Popular",
+    title: "Stick Drift • TMR & Hall Effect",
+    tagline: "Permanent Magnetic Analog Upgrades",
+    desc: "End stick drift permanently on PS5 DualSense, DualSense Edge, PS4, Xbox & Switch controllers with calibrated TMR or Hall Effect sticks.",
+    priceHint: "Precision calibrated",
     icon: Gamepad2,
-    accent: "from-blue-500/20 to-cyan-500/10 border-blue-500/30 text-cyan-300",
-  },
-  {
-    id: "repair",
-    title: "Hardware & HDMI Repair",
-    tagline: "Micro-Soldering & Diagnostics",
-    desc: "HDMI port replacement, USB-C charging ports, overheating & liquid metal / thermal paste service, power & board repairs.",
-    priceHint: "Precision bench work",
-    icon: Wrench,
-    accent: "from-cyan-500/20 to-blue-500/10 border-cyan-500/30 text-blue-300",
+    accent: "from-cyan-500/25 to-blue-500/15 border-cyan-400/40 text-cyan-300",
+    featured: true,
   },
   {
     id: "modding",
-    title: "Console Modding",
-    tagline: "Switch OLED / V2 / Lite",
-    desc: "Clean Picofly / RP2040 micro-soldered installations, custom firmware setup, and SD card optimization.",
-    priceHint: "Clean solder work",
-    icon: Cpu,
+    badge: "Custom Builds",
+    title: "Custom Controller & Console Mods",
+    tagline: "Clicky Triggers, Paddles & Switch Mods",
+    desc: "Mouse-click bumpers & triggers, back paddles, custom shells, upgraded batteries, plus clean Picofly Nintendo Switch OLED/V2/Lite modding.",
+    priceHint: "Tailored to your setup",
+    icon: Sliders,
     accent:
-      "from-indigo-500/20 to-cyan-500/10 border-indigo-500/30 text-indigo-300",
+      "from-indigo-500/20 to-cyan-500/10 border-indigo-500/35 text-indigo-300",
+  },
+  {
+    id: "repair",
+    badge: "Bench Work",
+    title: "Console & Hardware Repairs",
+    tagline: "HDMI Ports, Thermal & Micro-Soldering",
+    desc: "PS5 / PS4 HDMI port replacements, overheating & liquid metal / thermal paste service, USB-C charging ports, and controller board fixes.",
+    priceHint: "Full diagnostics",
+    icon: Wrench,
+    accent: "from-blue-500/20 to-cyan-500/10 border-blue-500/35 text-blue-300",
   },
   {
     id: "game_install",
-    title: "Game Install & Software",
-    tagline: "Storage, Firmware & Setup",
-    desc: "Custom game library transfers, SD card upgrades, system software recovery, and console performance setup.",
-    priceHint: "Ready to play",
+    badge: "Software",
+    title: "Game Installs & Software Setup",
+    tagline: "Storage, CFW & Optimization",
+    desc: "SD card configuration, game library transfers, firmware updates, and console software recovery so your system is ready to play.",
+    priceHint: "Plug & play",
     icon: HardDriveDownload,
-    accent: "from-sky-500/20 to-indigo-500/10 border-sky-500/30 text-sky-300",
+    accent: "from-sky-500/20 to-indigo-500/10 border-sky-500/35 text-sky-300",
   },
 ];
 
 const DEVICES = [
   "PS5 DualSense",
+  "PS5 DualSense Edge",
+  "PS4 DualShock 4",
+  "Xbox Series / Elite Controller",
+  "Nintendo Switch Joy-Con / Pro",
   "PS5 Console",
-  "PS4 / DualShock 4",
-  "Nintendo Switch OLED",
-  "Nintendo Switch V2 / Lite",
-  "Xbox Series / Controller",
-  "PSP / Handheld",
+  "Nintendo Switch OLED / V2",
+  "PS4 / Other Console",
   "Other",
+];
+
+const EMIRATES = [
+  "Dubai",
+  "Abu Dhabi",
+  "Sharjah",
+  "Ajman",
+  "Ras Al Khaimah",
+  "Fujairah",
+  "Umm Al Quwain",
+];
+
+const FAQS = [
+  {
+    q: "Why upgrade to TMR or Hall Effect instead of regular sticks?",
+    a: "Standard PS5 & Xbox potentiometers wear out physically from friction, causing drift again in months. TMR (Tunnel Magnetoresistance) and Hall Effect modules use contactless magnets for ultra-high precision, lower power draw, and virtually zero drift.",
+  },
+  {
+    q: "I'm outside Dubai (Abu Dhabi, Sharjah, Ajman, etc.) — can you still fix my controller?",
+    a: "Yes! We operate from Dubai and offer convenient door-to-door courier collection and return shipping across all 7 Emirates in the UAE.",
+  },
+  {
+    q: "Do you calibrate the sticks after soldering?",
+    a: "Every controller is software-calibrated for center accuracy and circularity error, then stress-tested on gamepad diagnostics before it leaves our bench.",
+  },
+  {
+    q: "Can I send multiple controllers or consoles together?",
+    a: "Absolutely — just mention the quantity in the notes box below and we'll give you a combined quote on WhatsApp with a single pickup/delivery.",
+  },
 ];
 
 export default function PublicSitePage() {
@@ -83,6 +124,10 @@ export default function PublicSitePage() {
   const [customDevice, setCustomDevice] = useState("");
   const [selectedService, setSelectedService] =
     useState<ServiceType>("stick_drift");
+  const [emirate, setEmirate] = useState("Dubai");
+  const [deliveryPref, setDeliveryPref] = useState<"pickup" | "dropoff">(
+    "pickup"
+  );
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
@@ -109,6 +154,13 @@ export default function PublicSitePage() {
       return;
     }
 
+    const locationTag = `[${emirate} • ${
+      deliveryPref === "pickup" ? "Collection & Shipping" : "Dubai Drop-off"
+    }]`;
+    const combinedNotes = notes.trim()
+      ? `${locationTag} ${notes.trim()}`
+      : locationTag;
+
     setSubmitting(true);
     try {
       const res = await fetch("/api/inquiries", {
@@ -119,7 +171,7 @@ export default function PublicSitePage() {
           phone: phone.trim(),
           device: finalDevice,
           serviceType: selectedService,
-          notes: notes.trim(),
+          notes: combinedNotes,
         }),
       });
       const data = await res.json();
@@ -146,8 +198,23 @@ export default function PublicSitePage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[780px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-cyan-500/15 to-indigo-600/20 blur-3xl" />
+        <div className="absolute -top-40 left-1/2 h-[540px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-cyan-500/15 to-indigo-600/20 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-[380px] w-[480px] rounded-full bg-cyan-500/10 blur-3xl" />
+      </div>
+
+      {/* Top UAE Coverage Strip */}
+      <div className="border-b border-[#1e293b]/70 bg-[#0b1121]/90 px-4 py-2 text-center text-[11px] sm:text-xs text-slate-300">
+        <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span className="inline-flex items-center gap-1 text-cyan-300 font-medium">
+            <MapPin className="h-3.5 w-3.5" />
+            Based in Dubai, UAE
+          </span>
+          <span className="text-slate-600">•</span>
+          <span className="inline-flex items-center gap-1">
+            <Truck className="h-3.5 w-3.5 text-blue-400" />
+            Door-to-Door Collection &amp; Shipping Across All 7 Emirates
+          </span>
+        </span>
       </div>
 
       {/* Navbar */}
@@ -161,11 +228,14 @@ export default function PublicSitePage() {
             <a href="#services" className="transition hover:text-cyan-300">
               Services
             </a>
-            <a href="#how-it-works" className="transition hover:text-cyan-300">
-              How It Works
+            <a href="#uae-shipping" className="transition hover:text-cyan-300">
+              UAE Delivery
+            </a>
+            <a href="#faq" className="transition hover:text-cyan-300">
+              FAQ
             </a>
             <a href="#book" className="transition hover:text-cyan-300">
-              Request Repair
+              Book Repair
             </a>
           </nav>
 
@@ -173,117 +243,108 @@ export default function PublicSitePage() {
             href="#book"
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-950/50 transition hover:brightness-110 active:scale-95"
           >
-            <span>Book Repair</span>
+            <span>Fix My Controller</span>
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </header>
 
       <main>
-        {/* Hero Section */}
-        <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-16 sm:pt-24 sm:pb-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* Hero Section — Stick Drift, TMR & Custom Controller Mods Focus */}
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-medium text-cyan-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Console Repair • Hall Effect • Custom Modding</span>
+                <span>TMR &amp; Hall Effect Stick Drift Specialists • Dubai &amp; UAE</span>
               </div>
 
-              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
-                Precision repairs for{" "}
+              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+                Fix Stick Drift{" "}
                 <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
-                  every console &amp; controller.
-                </span>
+                  for Good
+                </span>{" "}
+                with TMR &amp; Custom Mods.
               </h1>
 
               <p className="max-w-xl text-base sm:text-lg text-slate-400 leading-relaxed">
-                From permanent Hall Effect stick drift fixes and HDMI
-                micro-soldering to Nintendo Switch modding and game setups —
-                select what you need in 30 seconds and get a direct WhatsApp
-                quote.
+                Upgrade your PS5 DualSense, PS4, Xbox, or Switch controller with
+                precision contactless <strong className="text-slate-200">TMR &amp; Hall Effect</strong>{" "}
+                joysticks, custom clicky triggers, and paddles — plus full
+                console &amp; HDMI repairs. Based in{" "}
+                <strong className="text-slate-200">Dubai</strong> with courier
+                collection &amp; delivery across the entire{" "}
+                <strong className="text-cyan-300">UAE</strong>.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <a
                   href="#book"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/60 transition hover:brightness-110 active:scale-95"
                 >
-                  <span>Start a Repair Request</span>
+                  <span>Book Stick Drift / Mod Repair</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#services"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1e293b] bg-[#0b1121] px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-blue-500/50 hover:text-white"
                 >
-                  Explore Services
+                  See All Repairs
                 </a>
               </div>
 
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#1e293b]/80">
                 <div>
-                  <p className="text-lg sm:text-xl font-bold text-white">
-                    Hall Effect
+                  <p className="text-base sm:text-xl font-bold text-cyan-300">
+                    TMR / Hall
                   </p>
-                  <p className="text-xs text-slate-400">Drift-free sticks</p>
+                  <p className="text-xs text-slate-400">Zero-drift modules</p>
                 </div>
                 <div>
-                  <p className="text-lg sm:text-xl font-bold text-cyan-300">
-                    WhatsApp
+                  <p className="text-base sm:text-xl font-bold text-white">
+                    All 7 Emirates
                   </p>
-                  <p className="text-xs text-slate-400">Direct updates</p>
+                  <p className="text-xs text-slate-400">Pickup &amp; shipping</p>
                 </div>
                 <div>
-                  <p className="text-lg sm:text-xl font-bold text-blue-400">
-                    AED Pricing
+                  <p className="text-base sm:text-xl font-bold text-blue-400">
+                    Custom Mods
                   </p>
-                  <p className="text-xs text-slate-400">Clear upfront quote</p>
+                  <p className="text-xs text-slate-400">Clicks, paddles &amp; consoles</p>
                 </div>
               </div>
             </div>
 
-            {/* Hero Showcase Card */}
+            {/* Hero Visual Card with Restyled TMR Modules */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-[#1e293b] bg-[#0b1121]/90 p-6 shadow-2xl shadow-blue-950/40 space-y-5">
-                <div className="flex items-center justify-between border-b border-[#1e293b] pb-4">
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-cyan-400">
-                      F11 Bench Status
-                    </p>
-                    <p className="text-base font-semibold text-white mt-0.5">
-                      Supported Platforms
+              <div className="relative overflow-hidden rounded-3xl border border-[#1e293b] bg-[#0b1121] p-4 sm:p-5 shadow-2xl shadow-blue-950/50">
+                <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-[#060914]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/tmr-sticks-hero.jpg"
+                    alt="TMR and Hall Effect magnetic analog joystick modules installed by F11 Repairs Dubai"
+                    className="h-72 sm:h-80 w-full object-cover"
+                  />
+                  <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-[#060914]/85 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md">
+                    <Cpu className="h-3.5 w-3.5" />
+                    <span>Next-Gen TMR Magnetic Sticks</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="rounded-xl border border-[#1e293b] bg-[#060914]/80 p-3">
+                    <p className="font-semibold text-white">Center Calibrated</p>
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      Tested for low circularity error
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Accepting Repairs
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  {[
-                    { name: "PlayStation 5", sub: "HDMI • Thermal • DualSense" },
-                    { name: "Nintendo Switch", sub: "Picofly • OLED • Joy-Con" },
-                    { name: "PlayStation 4", sub: "Cleaning • Disc • Power" },
-                    { name: "Xbox & Retro", sub: "Stick Drift • USB-C • Mods" },
-                  ].map((item) => (
-                    <div
-                      key={item.name}
-                      className="rounded-2xl border border-[#1e293b] bg-[#060914]/80 p-3.5"
-                    >
-                      <p className="text-sm font-semibold text-white">
-                        {item.name}
-                      </p>
-                      <p className="mt-1 text-[11px] text-slate-400">
-                        {item.sub}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between rounded-2xl border border-blue-500/25 bg-gradient-to-r from-blue-600/15 to-cyan-500/10 px-4 py-3 text-xs">
-                  <div className="flex items-center gap-2 text-slate-200">
-                    <ShieldCheck className="h-4 w-4 text-cyan-400 shrink-0" />
-                    <span>Tested before pickup • Digital receipt included</span>
+                  <div className="rounded-xl border border-[#1e293b] bg-[#060914]/80 p-3">
+                    <p className="font-semibold text-cyan-300">
+                      Dubai &amp; UAE Pickup
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      Collect, repair &amp; ship back
+                    </p>
                   </div>
                 </div>
               </div>
@@ -299,13 +360,13 @@ export default function PublicSitePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400">
-                What We Do
+                Controller &amp; Console Services
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                Specialized hardware &amp; software services
+                Controllers first — plus complete console repairs
               </h2>
               <p className="text-sm sm:text-base text-slate-400">
-                Tap any service below to pre-fill your repair request.
+                Tap any service to pre-select it in the booking form below.
               </p>
             </div>
 
@@ -317,16 +378,25 @@ export default function PublicSitePage() {
                     key={svc.id}
                     type="button"
                     onClick={() => pickServiceAndScroll(svc.id)}
-                    className="group text-left flex flex-col justify-between rounded-2xl border border-[#1e293b] bg-[#0b1121] p-5 transition hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-blue-950/40"
+                    className={`group text-left flex flex-col justify-between rounded-2xl border bg-[#0b1121] p-5 transition hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-xl hover:shadow-blue-950/40 ${
+                      svc.featured
+                        ? "border-cyan-500/50 ring-1 ring-cyan-500/20"
+                        : "border-[#1e293b]"
+                    }`}
                   >
                     <div className="space-y-4">
-                      <div
-                        className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-gradient-to-br ${svc.accent}`}
-                      >
-                        <Icon className="h-5 w-5" />
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-gradient-to-br ${svc.accent}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="rounded-full border border-[#1e293b] bg-[#060914] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+                          {svc.badge}
+                        </span>
                       </div>
                       <div>
-                        <p className="text-[11px] font-medium text-cyan-400">
+                        <p className="text-[11px] font-medium text-blue-400">
                           {svc.tagline}
                         </p>
                         <h3 className="mt-1 text-base font-bold text-white">
@@ -351,60 +421,75 @@ export default function PublicSitePage() {
           </div>
         </section>
 
-        {/* How It Works */}
-        <section id="how-it-works" className="py-16 sm:py-20">
+        {/* Dubai Base + All-UAE Collection & Shipping Section */}
+        <section id="uae-shipping" className="py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-            <div className="text-center max-w-xl mx-auto space-y-2">
-              <p className="text-xs font-mono font-semibold uppercase tracking-widest text-blue-400">
-                Simple Process
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-white">
-                Fixed in 3 easy steps
-              </h2>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                {
-                  step: "01",
-                  title: "Select Device & Issue",
-                  desc: "Pick your console or controller and tell us what needs repair or modding below.",
-                  icon: Zap,
-                },
-                {
-                  step: "02",
-                  title: "Direct WhatsApp Quote",
-                  desc: "We message you on WhatsApp with clear AED pricing and drop-off timing.",
-                  icon: MessageCircle,
-                },
-                {
-                  step: "03",
-                  title: "Repair, Test & Pickup",
-                  desc: "We repair, thoroughly test your device, and send your digital receipt when ready.",
-                  icon: CheckCircle2,
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl border border-[#1e293b] bg-[#0b1121]/80 p-6 space-y-3"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-cyan-400">
-                        STEP {item.step}
-                      </span>
-                      <Icon className="h-4 w-4 text-blue-400" />
-                    </div>
-                    <h3 className="text-base font-bold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-slate-400">
-                      {item.desc}
-                    </p>
+            <div className="rounded-3xl border border-blue-500/25 bg-gradient-to-br from-[#0b1121] via-[#0b1121] to-blue-950/30 p-6 sm:p-10">
+              <div className="grid gap-8 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-7 space-y-4">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+                    <Truck className="h-3.5 w-3.5" />
+                    <span>UAE-Wide Courier Collection &amp; Delivery</span>
                   </div>
-                );
-              })}
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                    Operating from Dubai — Serving Gamers Across the Entire UAE
+                  </h2>
+                  <p className="text-sm text-slate-400 leading-relaxed">
+                    Whether you&apos;re in Dubai for a quick drop-off or living
+                    in Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, or
+                    Umm Al Quwain, we arrange safe door-to-door pickup and
+                    return shipping straight to your doorstep.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {EMIRATES.map((city) => (
+                      <span
+                        key={city}
+                        className="rounded-lg border border-[#1e293b] bg-[#060914]/80 px-3 py-1 text-xs font-medium text-slate-200"
+                      >
+                        {city}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 grid gap-3">
+                  {[
+                    {
+                      icon: Zap,
+                      title: "1. Submit Your Request",
+                      desc: "Select your controller or console, service, and Emirate below.",
+                    },
+                    {
+                      icon: MessageCircle,
+                      title: "2. WhatsApp Quote & Pickup",
+                      desc: "We confirm AED pricing on WhatsApp and arrange Dubai drop-off or UAE courier pickup.",
+                    },
+                    {
+                      icon: ShieldCheck,
+                      title: "3. Calibrated & Shipped Back",
+                      desc: "Repaired, tested on gamepad calibration tools, and shipped back with your digital receipt.",
+                    },
+                  ].map((step) => {
+                    const Icon = step.icon;
+                    return (
+                      <div
+                        key={step.title}
+                        className="flex items-start gap-3 rounded-2xl border border-[#1e293b] bg-[#060914]/80 p-4"
+                      >
+                        <Icon className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-xs font-bold text-white">
+                            {step.title}
+                          </p>
+                          <p className="mt-0.5 text-xs text-slate-400">
+                            {step.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -418,14 +503,14 @@ export default function PublicSitePage() {
             <div className="rounded-3xl border border-[#1e293b] bg-[#0b1121] p-6 sm:p-8 shadow-2xl shadow-blue-950/50">
               <div className="space-y-2 pb-6 border-b border-[#1e293b]">
                 <p className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400">
-                  Book a Repair / Quote
+                  Book a Repair / Free Quote
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                  What would you like to repair?
+                  What would you like to repair or mod?
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-400">
-                  Submit your details and we will contact you directly on
-                  WhatsApp with a quote.
+                  Submit your controller or console details and we&apos;ll reach
+                  out directly on WhatsApp with clear AED pricing.
                 </p>
               </div>
 
@@ -442,8 +527,9 @@ export default function PublicSitePage() {
                       Ref #{submittedId}
                     </p>
                     <p className="mx-auto max-w-md pt-1 text-sm text-slate-400">
-                      Thanks for reaching out to F11 Repairs. We&apos;ve logged
-                      your request and will contact you on WhatsApp shortly.
+                      Thanks for contacting F11 Repairs Dubai. We&apos;ve
+                      received your request and will message you on WhatsApp
+                      shortly with your quote and pickup/drop-off options.
                     </p>
                   </div>
                   <button
@@ -459,7 +545,7 @@ export default function PublicSitePage() {
                   {/* Step 1: Device Selector */}
                   <div className="space-y-2.5">
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-                      1. Choose Your Device
+                      1. Choose Your Controller or Console
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {DEVICES.map((dev) => {
@@ -486,7 +572,7 @@ export default function PublicSitePage() {
                         type="text"
                         value={customDevice}
                         onChange={(e) => setCustomDevice(e.target.value)}
-                        placeholder="Type your console or controller model..."
+                        placeholder="Type your controller or console model..."
                         className="mt-2 w-full rounded-xl border border-[#1e293b] bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                       />
                     )}
@@ -531,10 +617,55 @@ export default function PublicSitePage() {
                     </div>
                   </div>
 
-                  {/* Step 3: Contact Info */}
+                  {/* Step 3: Emirate & Pickup/Drop-off */}
+                  <div className="space-y-2.5">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      3. Location &amp; Delivery (All UAE)
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <select
+                        value={emirate}
+                        onChange={(e) => setEmirate(e.target.value)}
+                        aria-label="Emirate"
+                        className="w-full rounded-xl border border-[#1e293b] bg-[#060914] px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      >
+                        {EMIRATES.map((city) => (
+                          <option key={city} value={city}>
+                            {city}, UAE
+                          </option>
+                        ))}
+                      </select>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setDeliveryPref("pickup")}
+                          className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                            deliveryPref === "pickup"
+                              ? "border-cyan-400/70 bg-blue-600/25 text-white"
+                              : "border-[#1e293b] bg-[#060914] text-slate-400 hover:text-slate-200"
+                          }`}
+                        >
+                          Courier Pickup
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeliveryPref("dropoff")}
+                          className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                            deliveryPref === "dropoff"
+                              ? "border-cyan-400/70 bg-blue-600/25 text-white"
+                              : "border-[#1e293b] bg-[#060914] text-slate-400 hover:text-slate-200"
+                          }`}
+                        >
+                          Dubai Drop-off
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 4: Contact Info */}
                   <div className="space-y-3">
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-                      3. Your Contact Details
+                      4. Your Contact Details
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
@@ -558,7 +689,7 @@ export default function PublicSitePage() {
                       rows={3}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Describe the issue (e.g. left stick drifting up, broken HDMI port, multiple controllers, games requested)..."
+                      placeholder="Tell us the issue or custom mod (e.g. PS5 left stick drifting, want TMR sticks + clicky triggers, 2 controllers)..."
                       className="w-full rounded-xl border border-[#1e293b] bg-[#060914] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                     />
                   </div>
@@ -590,15 +721,49 @@ export default function PublicSitePage() {
             </div>
           </div>
         </section>
+
+        {/* FAQ Section (Great for Google & Reddit Gamers SEO) */}
+        <section id="faq" className="border-t border-[#1e293b]/80 py-16 sm:py-20">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 space-y-8">
+            <div className="text-center space-y-2">
+              <p className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400">
+                <HelpCircle className="h-3.5 w-3.5" />
+                FAQ
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                Common Questions About TMR &amp; UAE Delivery
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {FAQS.map((item) => (
+                <div
+                  key={item.q}
+                  className="rounded-2xl border border-[#1e293b] bg-[#0b1121]/80 p-5 space-y-2"
+                >
+                  <h3 className="text-sm font-bold text-white">{item.q}</h3>
+                  <p className="text-xs leading-relaxed text-slate-400">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
       <footer className="border-t border-[#1e293b]/80 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
-          <BrandLogoHorizontal variant="dark" className="h-7 w-auto" />
+          <div className="flex flex-col items-center sm:items-start gap-1">
+            <BrandLogoHorizontal variant="dark" className="h-7 w-auto" />
+            <p className="text-xs text-slate-400">
+              Dubai, UAE • Collection &amp; Shipping Across All 7 Emirates
+            </p>
+          </div>
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} F11 Repairs • Console Repair, Stick
-            Drift &amp; Modding
+            © {new Date().getFullYear()} F11 Repairs • TMR, Hall Effect, Custom
+            Mods &amp; Console Repair
           </p>
         </div>
       </footer>
