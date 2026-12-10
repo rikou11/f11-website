@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 52" fill="none" role="img" aria-label="F11 Repairs">
+  <path fill="#FFFFFF" d="M4 8H31L25.75 15H13V20H22L16.75 27H9L4 21V8Z"/>
+  <path fill="#FFFFFF" d="M4 30H11V34.67L4 44V30Z"/>
+  <path fill="#3B82F6" d="M26 20H33V44H26V28H20L26 20Z"/>
+  <path fill="#22D3EE" d="M35 8H42V44H35V16H29L35 8Z"/>
+  <rect x="55" y="12" width="2" height="28" fill="#1E293B"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M69 17H79L81 19V25L79 27H72V35H69V17ZM72 20V24H78V20H72ZM76 27L81 35H77.5L72.5 27H76Z"/>
+  <path fill="#FFFFFF" d="M88 17H99V20H91V24.5H97V27.5H91V32H99V35H88V17Z"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M106 17H116L118 19V25L116 27H109V35H106V17ZM109 20V24H115V20H109Z"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M129 17H132L137 35H133.5L132.3 30.5H128.7L127.5 35H124L129 17ZM130.5 21L129.3 27.5H131.7L130.5 21Z"/>
+  <rect x="144" y="17" width="3" height="18" fill="#FFFFFF"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M154 17H164L166 19V25L164 27H157V35H154V17ZM157 20V24H163V20H157ZM161 27L166 35H162.5L157.5 27H161Z"/>
+  <path fill="#FFFFFF" d="M175 17H185V20H176V24.5H183L185 26.5V33L183 35H173V32H182V27.5H175L173 25.5V19L175 17Z"/>
+</svg>
